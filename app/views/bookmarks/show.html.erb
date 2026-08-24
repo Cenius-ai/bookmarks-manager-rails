@@ -1,0 +1,35 @@
+<nav class="term-breadcrumb">
+  <%= link_to "← [back to list]", bookmarks_path, class: "term-link" %>
+</nav>
+
+<h1 class="term-heading">▸ <%= @bookmark.title %></h1>
+
+<div class="term-detail">
+  <div class="term-field">
+    <span class="term-label">url</span>
+    <a href="<%= @bookmark.url %>" class="term-link term-value" target="_blank" rel="noopener"><%= @bookmark.url %></a>
+  </div>
+
+  <% if @bookmark.description.present? %>
+    <div class="term-field">
+      <span class="term-label">description</span>
+      <span class="term-value"><%= @bookmark.description %></span>
+    </div>
+  <% end %>
+
+  <div class="term-field-group">
+    <div class="term-field term-field--inline">
+      <span class="term-label">saved</span>
+      <span class="term-value term-muted"><%= @bookmark.created_at.strftime("%Y-%m-%d %H:%M UTC") %></span>
+    </div>
+    <div class="term-field term-field--inline">
+      <span class="term-label">updated</span>
+      <span class="term-value term-muted"><%= @bookmark.updated_at.strftime("%Y-%m-%d %H:%M UTC") %></span>
+    </div>
+  </div>
+</div>
+
+<div class="term-actions">
+  <%= link_to "[+ add another]", new_bookmark_path, class: "term-link" %>
+  <%= link_to "[list all]", bookmarks_path, class: "term-link" %>
+</div>

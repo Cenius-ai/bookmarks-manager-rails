@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>bookmarks ~/</title>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+</head>
+<body>
+  <header class="term-bar">
+    <span class="term-prompt">┌─[<span class="term-accent">bookmarks</span>]──[~/]</span>
+    <nav class="term-nav">
+      <%= link_to "[list]", bookmarks_path, class: "term-link" %>
+      <%= link_to "[+add]", new_bookmark_path, class: "term-link" %>
+    </nav>
+  </header>
+
+  <main class="term-main">
+    <% if notice %>
+      <div class="term-flash term-flash--ok"><%= notice %></div>
+    <% end %>
+    <% if alert %>
+      <div class="term-flash term-flash--warn"><%= alert %></div>
+    <% end %>
+
+    <%= yield %>
+  </main>
+
+  <footer class="term-bar term-bar--bottom">
+    <span>└─<span class="term-accent">■</span> bookmarks manager ─ v1.0</span>
+  </footer>
+</body>
+</html>

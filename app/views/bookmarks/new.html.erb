@@ -1,0 +1,36 @@
+<nav class="term-breadcrumb">
+  <%= link_to "← [back to list]", bookmarks_path, class: "term-link" %>
+</nav>
+
+<h1 class="term-heading">▸ add bookmark</h1>
+
+<%= form_with model: @bookmark, local: true, html: { class: "term-form" } do |f| %>
+  <% if @bookmark.errors.any? %>
+    <div class="term-errors">
+      <span class="term-errors__title">┌─ validation errors ─</span>
+      <% @bookmark.errors.full_messages.each do |msg| %>
+        <span class="term-errors__item">│ ✗ <%= msg %></span>
+      <% end %>
+      <span class="term-errors__footer">└────────────────────────</span>
+    </div>
+  <% end %>
+
+  <div class="term-field">
+    <%= f.label :title, "title", class: "term-label" %>
+    <%= f.text_field :title, class: "term-input", placeholder: "Ruby on Rails Guides", autofocus: true %>
+  </div>
+
+  <div class="term-field">
+    <%= f.label :url, "url", class: "term-label" %>
+    <%= f.url_field :url, class: "term-input", placeholder: "https://guides.rubyonrails.org" %>
+  </div>
+
+  <div class="term-field">
+    <%= f.label :description, "description", class: "term-label" %>
+    <%= f.text_area :description, class: "term-input term-textarea", placeholder: "Optional notes about this bookmark…", rows: 3 %>
+  </div>
+
+  <div class="term-field">
+    <%= f.submit "save bookmark", class: "term-btn" %>
+  </div>
+<% end %>

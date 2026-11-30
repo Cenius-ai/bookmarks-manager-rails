@@ -81,7 +81,7 @@ _Full guide: [`USAGE.md`](USAGE.md)_
 
 ## Architecture
 
-Ruby on Rails project, delivered as a complete runnable codebase (38 files). Top-level layout: `app/`, `bin/`, `config/`, `db/`, `log/`, `public/`, `storage/`, `tmp/`. Dependency management and data seeding are both handled by `./install.sh` — run it once, then start the server. Installation walkthrough: [`INSTALL.md`](INSTALL.md).
+Ruby on Rails project, delivered as a complete runnable codebase (37 files). Top-level layout: `app/`, `bin/`, `config/`, `db/`, `log/`, `public/`, `storage/`, `tmp/`. Dependency management and data seeding are both handled by `./install.sh` — run it once, then start the server. Installation walkthrough: [`INSTALL.md`](INSTALL.md).
 
 ## FAQ
 
